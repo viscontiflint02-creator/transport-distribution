@@ -83,6 +83,8 @@ a{text-decoration:none}
 .plate::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:
+    linear-gradient(to right,rgba(5,5,5,.60) 0%,rgba(5,5,5,.56) 39%,rgba(5,5,5,.13) 65%,transparent 82%),
+    linear-gradient(to bottom,rgba(5,5,5,.35),transparent 16%),
     linear-gradient(to bottom,
       rgba(5,5,5,0) 78.8%, rgba(5,5,5,.23) 79.6%, rgba(5,5,5,.45) 81.4%,
       rgba(5,5,5,.75) 83.3%, rgba(5,5,5,.84) 85.2%, rgba(5,5,5,.888) 88%,
@@ -1380,65 +1382,104 @@ a{text-decoration:none}
 }
 
 
-/* Схема распределения. Размер текста один для обеих ориентаций. */
+/* Схема распределения подгоняется по доступной высоте. */
 .allocation-wrap{
   position:relative;container-type:inline-size;flex:1 1 0;min-width:0;min-height:0;
-  overflow:auto;padding:2px 6px 6px;scrollbar-width:thin;scrollbar-color:#745725 transparent
+  overflow:clip;padding:3px
 }
 .allocation{
-  position:relative;display:grid;grid-template-columns:minmax(124px,.73fr) repeat(3,minmax(0,1.1fr));
-  grid-auto-rows:max-content;column-gap:24px;row-gap:5px;isolation:isolate;
+  position:relative;display:grid;grid-template-columns:minmax(105px,.62fr) repeat(3,minmax(0,1.1fr));
+  grid-auto-rows:max-content;column-gap:23px;row-gap:5px;isolation:isolate;
   -webkit-text-size-adjust:100%;text-size-adjust:100%
 }
 .allocation-head{
-  grid-row:1;padding-bottom:7px;border-bottom:1px solid var(--hair);
-  font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:#b7b4af
+  grid-row:1;padding-bottom:5px;border-bottom:1px solid var(--hair);
+  font-size:11px;font-weight:700;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;color:#b7b4af
 }
 .allocation .allocation-node{
   display:flex;flex-direction:column;justify-content:center;align-items:flex-start;align-self:start;
-  grid-column:var(--col);grid-row:var(--row);min-width:0;min-height:44px;margin:0;padding:5px 8px;
-  border-left-width:2px;border-radius:5px;text-align:left;overflow-wrap:anywhere;animation:none;cursor:pointer
+  grid-column:var(--col);grid-row:var(--row);min-width:0;min-height:38px;margin:0;padding:4px 7px;
+  border-left-width:2px;border-radius:4px;text-align:left;overflow-wrap:anywhere;animation:none;cursor:pointer
 }
-.allocation .allocation-node b{font-size:13px;line-height:1.2}
-.allocation .allocation-node small{font-size:11px;line-height:1.3;margin-top:3px;color:#d2bf99;white-space:normal}
+.allocation .allocation-node b{font-size:13px;line-height:1.15}
+.allocation .allocation-node small{font-size:11px;line-height:1.2;margin-top:3px;color:#d2bf99;white-space:normal}
 .allocation .allocation-node:hover,.allocation .allocation-node:focus-visible{
   transform:none;border-color:var(--tone);box-shadow:0 0 0 1px var(--tone);outline:none
 }
 .allocation-car,.allocation-sale{
-  display:block;width:100%;margin-top:4px;padding-top:4px;border-top:1px solid #ffffff15;
-  font-size:11px;line-height:1.3;color:#dedfda
+  display:block;width:100%;margin-top:3px;padding-top:3px;border-top:1px solid #ffffff15;
+  font-size:11px;line-height:1.25;color:#dedfda
 }
 .allocation-car strong{font-weight:600;white-space:nowrap}
-.allocation-empty{font-size:11px;line-height:1.3;color:#a9b4b0;margin-top:3px}
+.allocation-car-meta{display:inline-block;margin-left:.35em;color:#a9b4b0;font-variant-numeric:tabular-nums}
+.allocation-empty{font-size:11px;line-height:1.2;color:#a9b4b0;margin-top:3px}
 .allocation-sale{color:#e99b90;border-top-color:rgba(210,86,74,.25)}
 .allocation-links{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
 .allocation-link{fill:none;stroke:var(--tone);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .allocation-link path{vector-effect:non-scaling-stroke}
 .allocation-foot{
-  display:flex;flex-wrap:wrap;gap:6px 16px;flex:0 0 auto;margin-top:8px;
-  padding-top:7px;border-top:1px solid var(--hair);font-size:11px;line-height:1.4;color:#aba7a2
+  display:flex;flex-wrap:wrap;gap:3px 14px;flex:0 0 auto;margin-top:4px;
+  padding-top:4px;border-top:1px solid var(--hair);font-size:11px;line-height:1.25;color:#aba7a2
 }
 .allocation-foot button{text-align:left;color:#b9afd2}
-.allocation-actions{display:flex;flex-wrap:wrap;gap:calc(12 * var(--u));justify-content:flex-end;margin-left:auto}
-.allocation-actions .bigbtn{max-width:100%;height:auto;min-height:calc(42 * var(--u));padding-block:5px;white-space:normal}
-#s3 .viewbar,.allocation-wrap,.allocation-foot,.mirofull__bar{width:100%}
-.mirofull__bar{flex-wrap:wrap}
-.mirofull__x{margin-left:auto;min-width:34px;min-height:34px}
-#s3 .s-note{overflow-wrap:anywhere}
-@media (aspect-ratio > 11/10){
-  #s3 .s-eyebrow{top:calc(102 * var(--u))}
-  #s3 .s-title,#s3 .s-note{top:calc(128 * var(--u))}
-  #s3 .s-rule{top:calc(211 * var(--u))}
-  #s3 .s-body{top:calc(228 * var(--u));bottom:calc(82 * var(--u))}
+#s3 .viewbar{margin-bottom:5px}
+.allocation-actions{display:flex;flex-wrap:wrap;gap:4px calc(10 * var(--u));justify-content:flex-end;margin-left:auto}
+.allocation-actions .bigbtn,.mirofull__bar .bigbtn{
+  height:auto;min-height:calc(36 * var(--u));max-width:100%;padding-block:4px;white-space:normal
 }
-@container (max-width:675px){
-  .allocation{--allocation-stacked:1;grid-template-columns:minmax(0,1fr);row-gap:14px;padding-left:22px}
-  .allocation-head{display:none}
-  .allocation .allocation-node{grid-column:1;grid-row:auto}
-  .allocation .allocation-node[data-stage="1"]{justify-self:start;min-width:min(165px,100%)}
-  .allocation .allocation-node[data-stage="2"]{margin-top:4px}
-  .allocation .allocation-node[data-stage="3"]{margin-left:18px}
-  .allocation .allocation-node[data-stage="4"]{margin-left:36px}
+.mirofull{padding:clamp(7px,1.4dvh,15px) clamp(7px,1.8vw,40px);overflow:clip}
+.mirofull__bar{
+  gap:clamp(6px,1.5vw,20px);padding-bottom:5px;margin-bottom:4px
+}
+.mirofull__t{flex:1 1 auto;min-width:0;font-size:clamp(14px,calc(22 * var(--h)),24px);line-height:1.15}
+.mirofull__bar .bigbtn{flex:none}
+.mirofull__x{flex:none;margin-left:auto;min-width:30px;min-height:30px}
+@media (aspect-ratio > 11/10){
+  #s3 .s-eyebrow{top:calc(83 * var(--u))}
+  #s3 .s-title,#s3 .s-note{top:calc(106 * var(--u))}
+  #s3 .s-rule{top:calc(171 * var(--u))}
+  #s3 .s-body{top:calc(181 * var(--u));bottom:calc(90 * var(--u))}
+}
+@media (max-aspect-ratio:11/10){
+  .stage:has(#s3.is-on){display:flex;height:100dvh;min-height:0;overflow:clip}
+  .stage:has(#s3.is-on) .frame,.stage:has(#s3.is-on) .deck{
+    display:flex;flex-direction:column;flex:1;min-width:0;min-height:0
+  }
+  .stage:has(#s3.is-on) .topbar{flex:none;height:calc(52 * var(--u))}
+  .stage:has(#s3.is-on) .brand{top:calc(10 * var(--u))}
+  .stage:has(#s3.is-on) .burger{top:calc(8 * var(--u))}
+  .stage:has(#s3.is-on) .rail{height:calc(50 * var(--u))}
+  #s3.is-on{
+    display:flex;flex-direction:column;flex:1;min-height:0;
+    padding:3px clamp(8px,2.4vw,25px) calc(51 * var(--u))
+  }
+  #s3 .s-eyebrow,#s3 .s-note{display:none}
+  #s3 .s-title{margin:0;font-size:clamp(16px,4.7vw,28px);line-height:1.15}
+  #s3 .s-rule{flex:none;margin:5px 0}
+  #s3 .s-body,#s3 .fit{display:flex;flex:1 1 0;min-height:0;margin-top:0}
+  #s3 .allocation-actions{justify-content:flex-start;margin-left:0}
+  .allocation-actions .bigbtn,.mirofull__bar .bigbtn{
+    font-size:clamp(9px,2.6vw,13px);padding-inline:clamp(7px,2vw,15px);min-height:25px
+  }
+  .allocation-foot{font-size:clamp(9px,2.6vw,11px)}
+}
+@container (max-width:620px){
+  .allocation{
+    --allocation-compact:1;grid-template-columns:repeat(3,minmax(0,1fr));
+    column-gap:14px;row-gap:4px;padding-left:13px
+  }
+  .allocation-head{grid-row:2;padding-bottom:3px;font-size:9px;overflow-wrap:anywhere}
+  .allocation-head[data-stage="1"]{display:none}
+  .allocation .allocation-node{
+    grid-column:calc(var(--col) - 1);grid-row:calc(var(--row) + 1);
+    min-height:29px;padding:3px 4px
+  }
+  .allocation .allocation-node[data-stage="1"]{grid-column:1 / -1;grid-row:1;justify-self:start}
+  .allocation .allocation-node b{font-size:11px}
+  .allocation .allocation-node small,.allocation-car,.allocation-empty,.allocation-sale{font-size:9.5px}
+  .allocation .allocation-node:not([data-stage="1"]) .allocation-action{display:none}
+  .allocation-car,.allocation-sale{margin-top:2px;padding-top:2px}
+  .allocation-car-meta{display:block;margin-left:0}
 }
 #sheet{z-index:40}
 
@@ -1718,7 +1759,7 @@ a{text-decoration:none}
 
   <div class="plate">
     <video class="plate-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
-      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_112712_da9d53df-6d27-4b12-bdf6-aa9dc2622bdf.mp4" type="video/mp4">
+      <source src="transport-background.mp4" type="video/mp4">
     </video>
   </div>
 
@@ -2613,8 +2654,12 @@ function allocationVehicle(plate){
   var dr=(D.drivers||[]).filter(function(x){return plateKey(x.p)===key;})[0];
   return {p:f?f.p:plate,n:f?f.n:dr?(dr.brand+' '+dr.model):'Автомобиль',y:f?f.y:dr?dr.y:null,km:f?f.km:null};
 }
+function allocationVehicleMeta(car) {
+  return (car.y ? car.y + ' г.' : 'Год не указан') + ' · ' +
+    (car.km == null ? 'Пробег не указан' : n(car.km) + ' км');
+}
 function allocationNode(id,col,row,tone,title,sub,plates,detail,span,extra){
-  var cars=(plates||[]).map(allocationVehicle),rows=cars.map(function(c){return [c.n+' · '+c.p,(c.y?c.y+' г.':'Год не указан')+' · '+(c.km==null?'Пробег не указан':n(c.km)+' км')];});
+  var cars=(plates||[]).map(allocationVehicle),rows=cars.map(function(c){return [c.n+' · '+c.p,allocationVehicleMeta(c)];});
   NODES.push(Object.assign({id:id,col:col,row:row,tone:tone,t:title,s:sub||'',cars:cars,span:span||1,d:[detail||sub||title].concat(rows)},extra||{}));
 }
 allocationNode('buy-lc',1,1,'c1','Land Cruiser 300','1 новый · 19,0 млн ₽',[],'Новый Land Cruiser 300 для генерального директора. Range Rover остаётся.');
@@ -2622,15 +2667,16 @@ allocationNode('gd',2,1,'c1','Нурутдинов А. Р.','Генеральн�
 allocationNode('sale-lc',4,1,'sig','На реализацию','LC 300 · В390ТМ-16',[],'Прежний Land Cruiser 300 генерального директора — на реализацию.');
 allocationNode('buy-h9',1,2,'c1','HAVAL H9 · 8 шт.','8 × 5,3 = 42,4 млн ₽',[],'Восемь H9: Шагиахметов, Сибгатуллин, Минниханов, Гаус, Нургалеев, Фролов, Урлин и Воробьев.',8);
 allocationNode('shag',2,2,'ok','Шагиахметов С. Р.','Получает HAVAL H9',['К138ТЕ-716']);
-allocationNode('chist',3,2,'ok','Лифанов В. В. · Чистополь','← RAV4 К138ТЕ-716',['Х717ВО-116'],'Получает RAV4 К138ТЕ-716 от Шагиахметова. Дальнейшая передача его Prado Х717ВО-116 не назначена.');
+allocationNode('chist',3,2,'ok','Лифанов В. В. · Чистополь','← RAV4 К138ТЕ-716',['Х717ВО-116'],'Получает RAV4 К138ТЕ-716 от Шагиахметова. Prado Х717ВО-116 передаётся на реализацию.');
+allocationNode('sale-chist',4,2,'sig','На реализацию','',['Х717ВО-116'],'Prado Х717ВО-116 из Чистополя передаётся на реализацию.');
 allocationNode('sib',2,3,'ok','Сибгатуллин И. И.','Получает HAVAL H9',['К576ТЕ-716']);
 allocationNode('buinsk',3,3,'ok','Алтынбаева Л. З. · Буинск','← RAV4 К576ТЕ-716',['А862ТТ-716'],'Получает RAV4. Её Sorento А862ТТ-716 передаётся Тагирову.');
 allocationNode('nk',4,3,'ok','Тагиров Р. М. · Нижнекамск','← Sorento А862ТТ-716',['А810КМ-716'],'Получает Sorento из Буинска; прежний А810КМ-716 — на реализацию.',1,{sale:'А810КМ-716 → на реализацию'});
 allocationNode('minn',2,4,'ok','Минниханов Р. Р.','Получает HAVAL H9',['М795МН-716']);
-allocationNode('kues',3,4,'ok','Ванюков Д. В. · КУЭС','← Prado М795МН-716',['А288ТТ-716'],'Получает Prado М795МН-716. Его Camry А288ТТ-716 — в Управление по заявкам.');
-allocationNode('upr-camry',4,4,'c4','Управление · разгон','Camry · А288ТТ-716',[],'Camry из КУЭС — по заявкам.');
+allocationNode('kues',3,4,'ok','Ванюков Д. В. · КУЭС','← Prado М795МН-716',['А288ТТ-716'],'Получает Prado М795МН-716. Camry А288ТТ-716 передаётся главному инженеру Губайдуллину А. Э.');
+allocationNode('guba-camry',4,4,'c4','Главный инженер Губайдуллин А. Э.','',['А288ТТ-716'],'Получает Camry А288ТТ-716 от Ванюкова Д. В., КУЭС.');
 allocationNode('gaus',2,5,'ok','Гаус Е. В.','Получает HAVAL H9',['Е799ХВ-716']);
-allocationNode('sale-gaus',4,5,'sig','На реализацию','Prado · Е799ХВ-716');
+allocationNode('sale-gaus',4,5,'sig','На реализацию','',['Е799ХВ-716'],'Prado Е799ХВ-716 передаётся на реализацию.');
 allocationNode('nurg',2,6,'ok','Нургалеев И. Т.','Получает HAVAL H9',[],'По имеющемуся реестру закреплённый автомобиль не указан.',1,{empty:'Закреплённый автомобиль не указан'});
 allocationNode('frolov',2,7,'ok','Фролов Д. А.','Получает HAVAL H9',[],'По имеющемуся реестру закреплённый автомобиль не указан.',1,{empty:'Закреплённый автомобиль не указан'});
 allocationNode('urlin',2,8,'ok','Урлин А. О.','Получает HAVAL H9',['А001ХС-716'],'Prado А001ХС-716 передаётся Степанову М. А.');
@@ -2646,9 +2692,9 @@ allocationNode('sale-camry-299',4,11,'sig','На реализацию','Camry ·
 allocationNode('guba',2,12,'c3','Губайдуллин А. Э.','Получает складской Kia Cerato',[],'Закреплённый автомобиль в реестре не указан.',1,{empty:'Закреплённый автомобиль не указан'});
 allocationNode('belo',0,0,'c4','Белобородов С. А.','Lexus LX 570 остаётся',['В814ТМ-16'],'Lexus остаётся у Белобородова. HAVAL H9 ему не приобретается.');
 LINKS = [
-  ['buy-lc','gd'], ['gd','sale-lc'], ['buy-h9','shag'], ['shag','chist'],
+  ['buy-lc','gd'], ['gd','sale-lc'], ['buy-h9','shag'], ['shag','chist'], ['chist','sale-chist'],
   ['buy-h9','sib'], ['sib','buinsk'], ['buinsk','nk'], ['buy-h9','minn'],
-  ['minn','kues'], ['kues','upr-camry'], ['buy-h9','gaus'], ['gaus','sale-gaus'],
+  ['minn','kues'], ['kues','guba-camry'], ['buy-h9','gaus'], ['gaus','sale-gaus'],
   ['buy-h9','nurg'], ['buy-h9','frolov'], ['buy-h9','urlin'], ['urlin','stepanov'],
   ['stepanov','fatykhov'], ['buy-h9','vorobyev'],
   ['buy-cer','rakhimova'], ['rakhimova','nadin'], ['nadin','filatov'],
@@ -2658,7 +2704,6 @@ var allocationCostSource = {"А001ХС-716":{"ref":308,"inventory":"1030914","mo
 var allocationStatuses = [
   {id:'transfer', label:'Передаём сотрудникам', color:'#76c994'},
   {id:'keep', label:'Остаются у владельцев', color:'#6fbf9c'},
-  {id:'pool', label:'В разгон по заявкам', color:'#9c8bdb'},
   {id:'buy', label:'Закупаем', color:'#e0b15a'},
   {id:'stock', label:'Выдаём со склада', color:'#64bdc8'},
   {id:'sale', label:'На реализацию', color:'#e88e83'},
@@ -2668,15 +2713,14 @@ var allocationDestinations = {
   transfer: {
     'К138ТЕ-716':'chist', 'К576ТЕ-716':'buinsk', 'А862ТТ-716':'nk',
     'М795МН-716':'kues', 'А001ХС-716':'stepanov', 'А555ВЕ-716':'fatykhov',
-    'Р002СА-16':'nadin', 'У100АМ-116':'filatov'
+    'Р002СА-16':'nadin', 'У100АМ-116':'filatov', 'А288ТТ-716':'guba-camry'
   },
   keep: {'М733ВМ-716':'gd', 'В814ТМ-16':'belo'},
-  pool: {'А288ТТ-716':'upr-camry'},
   sale: {
     'В390ТМ-16':null, 'А810КМ-716':null, 'Е799ХВ-716':null, 'Р001НС-16':null,
-    'К773РМ-716':null, 'Р800ЕЕ-16':null, 'А776СА-116':null, 'Р299ЕТ-116':null
+    'К773РМ-716':null, 'Р800ЕЕ-16':null, 'А776СА-116':null, 'Р299ЕТ-116':null, 'Х717ВО-116':null
   },
-  pending: {'Х717ВО-116':null, 'М772МК-716':null}
+  pending: {'М772МК-716':null}
 };
 
 function nodeById(id) {
@@ -2704,7 +2748,7 @@ function makeAllocationRows() {
         model:car.n,
         plate:plate,
         current:currentByPlate[plate],
-        detail:status === 'pool' ? 'Управление' : node ? node.t :
+        detail:node ? node.t :
           status === 'pending' ? 'Получатель уточняется' : '',
         cost:allocationCostSource[plate]
       });
@@ -2788,11 +2832,10 @@ function allocationStatusChart(tips) {
   var statusNotes = {
     transfer:'Машины продолжат работу у новых пользователей.',
     keep:'Машины остаются у нынешних пользователей.',
-    pool:'Машина остаётся в эксплуатации и выдаётся Управлением по заявкам.',
     buy:'Планируется купить 8 HAVAL H9 и 1 Toyota Land Cruiser 300.',
     stock:'Из трёх складских Kia Cerato один предназначен для разъезда. Расходы можно сопоставить после уточнения госномеров.',
     sale:'Машины выбывают из эксплуатации по плану. Сумма отражает их прошлые расходы.',
-    pending:'Получатели Kia K5 М772МК-716 и Prado Х717ВО-116 уточняются.',
+    pending:'Получатель Kia K5 М772МК-716 уточняется.',
   };
   return allocationStatuses.map(function(status) {
     var count = allocationCounts[status.id];
@@ -3125,19 +3168,20 @@ var schemeLinks = LINKS.filter(function (link) {
 });
 
 function schemeMarkup(id) {
-  var headings = ['Закупаем', 'Получатель HAVAL H9', 'Дальнейшая передача', 'Передача / реализация'];
-  return '<div class="allocation-wrap" role="region" aria-label="Схема распределения" tabindex="0">' +
+  var headings = ['Закупаем', 'Получатель HAVAL H9', 'Дальнейшая передача', 'Действие'];
+  return '<div class="allocation-wrap" role="region" aria-label="Схема распределения">' +
     '<div class="allocation" id="' + id + '"><svg class="allocation-links" aria-hidden="true"></svg>' +
-    headings.map(function (heading) {
-      return '<div class="allocation-head">' + esc(heading) + '</div>';
+    headings.map(function (heading, i) {
+      return '<div class="allocation-head" data-stage="' + (i + 1) + '">' + esc(heading) + '</div>';
     }).join('') +
     schemeNodes.map(function (node) {
       return '<button class="mnode allocation-node t-' + node.tone + '" type="button" data-nid="' + node.id +
         '" data-node="' + node.id + '" data-stage="' + node.col + '" style="--col:' + node.col +
         ';--row:' + (node.row - havalPurchase.row + 2) + '"><b>' + esc(node.t) + '</b>' +
-        (node.s && node.col !== 2 ? '<small>' + esc(node.s) + '</small>' : '') +
+        (node.s && node.col !== 2 ? '<small class="allocation-action">' + esc(node.s) + '</small>' : '') +
         node.cars.map(function (car) {
-          return '<span class="allocation-car">' + esc(car.n) + ' · <strong>' + esc(car.p) + '</strong></span>';
+          return '<span class="allocation-car">' + esc(car.n) + ' · <strong>' + esc(car.p) +
+            '</strong> <span class="allocation-car-meta">' + esc(allocationVehicleMeta(car)) + '</span></span>';
         }).join('') +
         (node.empty ? '<span class="allocation-empty">' + esc(node.empty) + '</span>' : '') +
         (node.sale ? '<span class="allocation-sale">↓ ' + esc(node.sale) + '</span>' : '') +
@@ -3147,10 +3191,29 @@ function schemeMarkup(id) {
     '<span>Range Rover остаётся у гендиректора</span></div>';
 }
 
+function fitAllocation(board) {
+  if (!board || !board.clientWidth) return;
+  var region = board.parentElement;
+  // Отступ в рамке оставляет место для обводки карточек при фокусе.
+  var available = region.clientHeight - (board.getBoundingClientRect().top - region.getBoundingClientRect().top) - 4;
+  if (available < 1) return;
+  board.style.zoom = '';
+  if (board.getBoundingClientRect().height > available) {
+    var low = 0, high = 1;
+    for (var i = 0; i < 10; i++) {
+      var test = (low + high) / 2;
+      board.style.zoom = test;
+      if (board.getBoundingClientRect().height <= available) low = test;
+      else high = test;
+    }
+    board.style.zoom = low;
+  }
+  drawAllocation(board);
+}
+
 function drawAllocation(board) {
-  if (!board || !board.clientWidth || !board.clientHeight) return;
   var svg = $('.allocation-links', board);
-  var stacked = getComputedStyle(board).getPropertyValue('--allocation-stacked').trim() === '1';
+  var compact = getComputedStyle(board).getPropertyValue('--allocation-compact').trim() === '1';
   svg.setAttribute('viewBox', '0 0 ' + board.clientWidth + ' ' + board.clientHeight);
 
   function centerY(node) { return node.offsetTop + node.offsetHeight / 2; }
@@ -3161,34 +3224,22 @@ function drawAllocation(board) {
   }
 
   var source = $('[data-node="' + havalPurchase.id + '"]', board);
-  var recipients = $$('[data-stage="2"]', board);
-  var firstRecipient = recipients[0];
-  var sourceEdge = stacked ? source.offsetLeft - 3 : source.offsetLeft + source.offsetWidth + 3;
-  var trunk = stacked ? sourceEdge - 11 : (sourceEdge + firstRecipient.offsetLeft - 4) / 2;
-  var sourceY = stacked ? centerY(source) : sharedY(source, firstRecipient);
+  var recipients = $$('.allocation-node[data-stage="2"]', board);
+  var first = recipients[0];
+  var sourceEdge = compact ? source.offsetLeft - 2 : source.offsetLeft + source.offsetWidth + 3;
+  var trunk = compact ? sourceEdge - 7 : (sourceEdge + first.offsetLeft - 4) / 2;
+  var sourceY = compact ? centerY(source) : sharedY(source, first);
   svg.innerHTML = '<path class="allocation-link t-c1" d="M' + sourceEdge + ' ' + sourceY +
     'H' + trunk + 'V' + centerY(recipients[recipients.length - 1]) + '"/>' +
     schemeLinks.map(function (link) {
       var from = $('[data-node="' + link[0] + '"]', board);
       var to = $('[data-node="' + link[1] + '"]', board);
       var fromPurchase = link[0] === havalPurchase.id;
-      var x, y, route, arrow;
-      if (stacked && !fromPurchase) {
-        x = to.offsetLeft + 15;
-        y = to.offsetTop - 4;
-        route = 'M' + x + ' ' + (from.offsetTop + from.offsetHeight + 3) + 'V' + y;
-        arrow = 'M' + (x - 3) + ' ' + (y - 4) + 'L' + x + ' ' + y + 'L' + (x + 3) + ' ' + (y - 4);
-      } else {
-        x = to.offsetLeft - 4;
-        if (fromPurchase) {
-          y = !stacked && to === firstRecipient ? sourceY : centerY(to);
-          route = 'M' + trunk + ' ' + y + 'H' + x;
-        } else {
-          y = sharedY(from, to);
-          route = 'M' + (from.offsetLeft + from.offsetWidth + 3) + ' ' + y + 'H' + x;
-        }
-        arrow = 'M' + (x - 4) + ' ' + (y - 3) + 'L' + x + ' ' + y + 'L' + (x - 4) + ' ' + (y + 3);
-      }
+      var x = to.offsetLeft - 4;
+      var y = fromPurchase ? (!compact && to === first ? sourceY : centerY(to)) : sharedY(from, to);
+      var start = fromPurchase ? trunk : from.offsetLeft + from.offsetWidth + 3;
+      var route = 'M' + start + ' ' + y + 'H' + x;
+      var arrow = 'M' + (x - 4) + ' ' + (y - 3) + 'L' + x + ' ' + y + 'L' + (x - 4) + ' ' + (y + 3);
       return '<g class="allocation-link t-' + nodeById(link[0]).tone + '" data-route="' +
         link.join('>') + '"><path d="' + route + '"/><path d="' + arrow + '"/></g>';
     }).join('');
@@ -3212,14 +3263,14 @@ function bindNodes(root) {
   });
   $$('.allocation', root).forEach(function (box) {
     if (typeof ResizeObserver !== 'undefined') {
-      box._allocationObserver = new ResizeObserver(function () { drawAllocation(box); });
-      box._allocationObserver.observe(box);
+      box._allocationObserver = new ResizeObserver(function () { fitAllocation(box); });
+      box._allocationObserver.observe(box.parentElement);
     }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawAllocation(box); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitAllocation(box); });
   });
 }
 var fullOn = false, fullTimer = 0;
-function drawFull() { drawAllocation($('#miroBig')); }
+function drawFull() { fitAllocation($('#miroBig')); }
 function openScheme() {
   var host = $('#mirofullIn');
   var old = $('#miroBig');
@@ -3252,7 +3303,7 @@ addEventListener('resize', function () {
 var S6 = {
   name: 'Распределение',
   title: 'План распределения автомобилей',
-  note: 'Стрелки показывают, кому передают машины. Нажмите на карточку, чтобы посмотреть год выпуска, пробег и подробности.',
+  note: 'Нажмите на карточку, чтобы посмотреть подробности.',
   body: function () {
     return '<div class="viewbar">' +
         '<div class="allocation-actions"><button class="bigbtn" type="button" data-allocation-summary>Итоговая сводка →</button><button class="bigbtn" type="button" id="miroReg">Весь реестр →</button>' +
@@ -3265,7 +3316,7 @@ var S6 = {
     $('#miroOpen', r).addEventListener('click', openScheme);
     var box = $('#miro', r);
     if (box) {
-      var draw = function () { drawAllocation(box); };
+      var draw = function () { fitAllocation(box); };
       setTimeout(draw, 30);
       setTimeout(draw, 420);
       S6._draw = draw;
@@ -3866,7 +3917,7 @@ var S12 = {
     var c = share(l26);
     return '<div class="figs">' +
       [['8', 'HAVAL H9', '42,4 млн ₽'], ['1', 'Land Cruiser 300', '19,0 млн ₽'],
-       ['3', 'Kia Cerato', 'со склада'], [K.allocationSaleCount, 'На реализацию', 'LC 300 · 3 Prado · Sorento · Almera · 2 Camry']]
+       ['3', 'Kia Cerato', 'со склада'], [K.allocationSaleCount, 'На реализацию', 'LC 300 · 4 Prado · Sorento · Almera · 2 Camry']]
         .map(function (x, i) {
           return '<div style="--i:' + i + '"><strong>' + esc(x[0]) + '</strong><span>' + esc(x[1]) + '</span><em>' + esc(x[2]) + '</em></div>';
         }).join('') + '</div>' +
@@ -3875,7 +3926,7 @@ var S12 = {
         [['01', 'Финансирование', 'Остаток 2026 — 30,41 млн ₽; заявки филиалов на 2027 — 135,03 млн ₽. Источник денег на иномарки не определён.'],
          ['02', 'Доля 60 / 40 у ТМТ', 'При 8 HAVAL и одном Land Cruiser иностранная часть — 61,4 млн ₽, российских нужно не меньше 92,1 млн ₽.'],
          ['03', 'Передача и аренда', 'Договор по единому технологическому процессу для Granta; конкурентная закупка аренды иномарок.'],
-         ['04', 'Распределение', 'Kia K5 Степанова и Надина — главным инженерам Фатыхову и Филатову. Camry Р299ЕТ-116 — на реализацию. Получатель Kia K5 Воробьева уточняется.']]
+         ['04', 'Распределение', 'Kia K5 Степанова и Надина — главным инженерам Фатыхову и Филатову. Camry А288ТТ-716 — главному инженеру Губайдуллину А. Э. Prado Х717ВО-116 и Camry Р299ЕТ-116 — на реализацию. Получатель Kia K5 Воробьева уточняется.']]
           .map(function (x) {
             return '<button class="lrow" type="button"><small>' + x[0] + '</small>' +
               '<span><strong>' + esc(x[1]) + '</strong><p>' + esc(x[2]) + '</p></span></button>';
