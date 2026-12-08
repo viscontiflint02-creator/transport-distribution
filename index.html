@@ -41,14 +41,10 @@
   --f-ui:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
   --f-mono:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
 
-  /* 1 design px. По спецификации привязан к ВЫСОТЕ; min() добавлен только
-     для узких ландшафтных пропорций (4:3 проектор), где чистая привязка к
-     высоте вышла бы за правый край. На 16:9 и шире значение совпадает
-     со спецификацией — calc(100vh / 1058). */
+  /* Единый коэффициент для размеров и текста презентации. */
   --u:min(calc(100vh / 1058), calc(100vw / 1487));
-  --uw:calc(100vw / 1487);
   --oy:calc((100vh - 1058 * var(--u)) / 2);
-  --h:clamp(var(--u), calc(var(--u) * .65 + var(--uw) * .35), calc(var(--u) * 1.16));
+  --h:var(--u);
 }
 @supports (height:100dvh){:root{--u:min(calc(100dvh / 1058), calc(100vw / 1487));
   --oy:calc((100dvh - 1058 * var(--u)) / 2)}}
@@ -1259,7 +1255,7 @@ a{text-decoration:none}
    ПОРТРЕТ / УЗКИЙ ЭКРАН — поток вместо абсолютной сетки
    ═══════════════════════════════════════════════════════════ */
 @media (max-aspect-ratio:11/10){
-  :root{--m:min(calc(100vw / 430), 1.34px);--u:var(--m);--h:var(--m);--oy:0px}
+  :root{--u:min(calc(100vw / 430), 1px);--oy:0px}
   .frame{position:static;top:auto;height:auto}
 
   html,body{height:auto;min-height:100%;overflow-x:hidden;overflow-y:auto}
@@ -1369,7 +1365,6 @@ a{text-decoration:none}
 
 /* планшет в портрете */
 @media (min-width:600px) and (max-aspect-ratio:11/10){
-  :root{--m:min(calc(100vw / 860), calc(100vh / 760), 1.25px)}
   .plate-video{object-position:44% center}
   .plate::after{
     background:
@@ -1385,36 +1380,66 @@ a{text-decoration:none}
 }
 
 
-/* Слайд 07: маршруты по строкам, отдельные стадии высвобождения. */
-.allocation-wrap{position:relative;flex:1 1 auto;min-height:0;overflow:auto;padding:2px 4px 8px 0;scrollbar-width:thin;scrollbar-color:#745725 transparent}
-.allocation{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:48px repeat(9,minmax(62px,auto));column-gap:26px;row-gap:8px;min-width:1120px;align-items:stretch;isolation:isolate}
-.allocation-head{display:flex;align-items:flex-start;gap:7px;padding:0 0 9px;border-bottom:1px solid var(--hair);font-size:11px;font-weight:700;line-height:1.4;letter-spacing:.06em;text-transform:uppercase;color:#b7b4af;z-index:1}
-.allocation-head em{font-style:normal;color:var(--c1);font-size:10px;line-height:1.6}
-.allocation .allocation-node{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;min-width:0;margin:0;padding:9px 10px;border-left-width:2px;border-radius:5px;animation:none;transform:none;cursor:pointer;transition:border-color .18s,box-shadow .18s;background-color:#0b0b0c}
-.allocation .allocation-node b{font-size:clamp(12px,.83vw,16px);line-height:1.25;white-space:normal;overflow-wrap:normal}
-.allocation .allocation-node small{font-size:clamp(10px,.66vw,12.5px);line-height:1.35;margin-top:4px;color:#b6b3b0;white-space:normal}
-.allocation .allocation-node:hover,.allocation .allocation-node:focus-visible{transform:none;border-color:var(--tone);box-shadow:0 0 0 1px var(--tone);outline:none}
-.allocation-links{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
-.allocation-link{fill:none;stroke:var(--tone);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
-.allocation-link path{vector-effect:non-scaling-stroke}
-.allocation-sale{display:block;width:100%;margin-top:6px;padding-top:5px;border-top:1px solid rgba(210,86,74,.25);font-size:clamp(10px,.65vw,12px);line-height:1.3;color:#e99b90}
-.allocation-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;flex:0 0 auto;margin-top:8px;padding-top:9px;border-top:1px solid var(--hair);font-size:clamp(10px,.7vw,13px);color:#aba7a2}
-.allocation-foot button{padding:0;text-align:left;color:#b9afd2;cursor:pointer}
-.allocation-foot-sale{margin-left:auto;color:#e99b90}
-.allocation-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:calc(12 * var(--u));margin-left:auto}
-.mirofull .allocation-wrap{padding:2px 4px 8px 0}
-.mirofull .allocation{height:100%;min-height:660px;grid-template-rows:44px repeat(2,minmax(56px,1fr)) minmax(96px,1.5fr) repeat(6,minmax(56px,1fr));column-gap:28px;row-gap:7px}
-.mirofull .allocation-node{padding:7px 10px}
-.mirofull__bar .lab{font-size:clamp(10px,.7vw,13px)}
-@media(max-height:850px) and (min-width:1100px){
-  .mirofull{padding:16px 22px}
-  .mirofull__bar{padding-bottom:10px;margin-bottom:10px}
-  .mirofull .allocation{min-height:570px;grid-template-rows:36px repeat(2,minmax(50px,1fr)) minmax(88px,1.5fr) repeat(6,minmax(50px,1fr));row-gap:5px}
-  .mirofull .allocation-node b{font-size:12px}
-  .mirofull .allocation-node small,.mirofull .allocation-sale{font-size:10px;margin-top:3px}
-  .mirofull .allocation-node{padding:5px 8px}
+/* Схема распределения. Размер текста один для обеих ориентаций. */
+.allocation-wrap{
+  position:relative;container-type:inline-size;flex:1 1 0;min-width:0;min-height:0;
+  overflow:auto;padding:2px 6px 6px;scrollbar-width:thin;scrollbar-color:#745725 transparent
 }
-@media(max-width:1100px){.allocation{min-width:1120px}.mirofull .allocation{height:auto;grid-template-rows:44px repeat(9,minmax(66px,auto))}.allocation-foot-sale{margin-left:0}}
+.allocation{
+  position:relative;display:grid;grid-template-columns:minmax(124px,.73fr) repeat(3,minmax(0,1.1fr));
+  grid-auto-rows:max-content;column-gap:24px;row-gap:5px;isolation:isolate;
+  -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+.allocation-head{
+  grid-row:1;padding-bottom:7px;border-bottom:1px solid var(--hair);
+  font-size:11px;font-weight:700;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:#b7b4af
+}
+.allocation .allocation-node{
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;align-self:start;
+  grid-column:var(--col);grid-row:var(--row);min-width:0;min-height:44px;margin:0;padding:5px 8px;
+  border-left-width:2px;border-radius:5px;text-align:left;overflow-wrap:anywhere;animation:none;cursor:pointer
+}
+.allocation .allocation-node b{font-size:13px;line-height:1.2}
+.allocation .allocation-node small{font-size:11px;line-height:1.3;margin-top:3px;color:#d2bf99;white-space:normal}
+.allocation .allocation-node:hover,.allocation .allocation-node:focus-visible{
+  transform:none;border-color:var(--tone);box-shadow:0 0 0 1px var(--tone);outline:none
+}
+.allocation-car,.allocation-sale{
+  display:block;width:100%;margin-top:4px;padding-top:4px;border-top:1px solid #ffffff15;
+  font-size:11px;line-height:1.3;color:#dedfda
+}
+.allocation-car strong{font-weight:600;white-space:nowrap}
+.allocation-empty{font-size:11px;line-height:1.3;color:#a9b4b0;margin-top:3px}
+.allocation-sale{color:#e99b90;border-top-color:rgba(210,86,74,.25)}
+.allocation-links{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:visible}
+.allocation-link{fill:none;stroke:var(--tone);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.allocation-link path{vector-effect:non-scaling-stroke}
+.allocation-foot{
+  display:flex;flex-wrap:wrap;gap:6px 16px;flex:0 0 auto;margin-top:8px;
+  padding-top:7px;border-top:1px solid var(--hair);font-size:11px;line-height:1.4;color:#aba7a2
+}
+.allocation-foot button{text-align:left;color:#b9afd2}
+.allocation-actions{display:flex;flex-wrap:wrap;gap:calc(12 * var(--u));justify-content:flex-end;margin-left:auto}
+.allocation-actions .bigbtn{max-width:100%;height:auto;min-height:calc(42 * var(--u));padding-block:5px;white-space:normal}
+#s3 .viewbar,.allocation-wrap,.allocation-foot,.mirofull__bar{width:100%}
+.mirofull__bar{flex-wrap:wrap}
+.mirofull__x{margin-left:auto;min-width:34px;min-height:34px}
+#s3 .s-note{overflow-wrap:anywhere}
+@media (aspect-ratio > 11/10){
+  #s3 .s-eyebrow{top:calc(102 * var(--u))}
+  #s3 .s-title,#s3 .s-note{top:calc(128 * var(--u))}
+  #s3 .s-rule{top:calc(211 * var(--u))}
+  #s3 .s-body{top:calc(228 * var(--u));bottom:calc(82 * var(--u))}
+}
+@container (max-width:675px){
+  .allocation{--allocation-stacked:1;grid-template-columns:minmax(0,1fr);row-gap:14px;padding-left:22px}
+  .allocation-head{display:none}
+  .allocation .allocation-node{grid-column:1;grid-row:auto}
+  .allocation .allocation-node[data-stage="1"]{justify-self:start;min-width:min(165px,100%)}
+  .allocation .allocation-node[data-stage="2"]{margin-top:4px}
+  .allocation .allocation-node[data-stage="3"]{margin-left:18px}
+  .allocation .allocation-node[data-stage="4"]{margin-left:36px}
+}
 #sheet{z-index:40}
 
 
@@ -1475,7 +1500,7 @@ a{text-decoration:none}
 }
 
 /* Slide 9: paired offers, original photography and scaled dimension outlines. */
-.compare-app{--h:clamp(1.28px,.085vw,1.5px);display:flex;flex:1 1 0;flex-direction:column;gap:calc(15 * var(--u));height:100%;min-height:0;overflow:hidden;font-size:calc(14 * var(--h))}
+.compare-app{--h:clamp(1px,var(--u),1.5px);display:flex;flex:1 1 0;flex-direction:column;gap:calc(15 * var(--u));height:100%;min-height:0;overflow:hidden;font-size:calc(14 * var(--h))}
 .compare-app button,.compare-app select,.compare-app input{font:inherit}
 .compare-app select,.compare-app input[type=search]{background:#141515;color:#eeedea;border:1px solid #424241;border-radius:4px;padding:calc(8 * var(--u));min-width:0;width:100%}
 .compare-app button{cursor:pointer;border:1px solid #474542;padding:calc(7 * var(--u)) calc(12 * var(--u));border-radius:3px;color:#ddd;background:rgba(255,255,255,.025)}
@@ -1535,33 +1560,22 @@ a{text-decoration:none}
 .compare-unknown{color:#7d817b!important;font-weight:400!important}.compare-score{font-weight:400;margin-right:5px}
 .compare-legend{display:flex;gap:calc(16 * var(--u));font-size:calc(10.5 * var(--h));padding-top:calc(12 * var(--u));color:#969c94;flex:none}
 .compare-source-text{white-space:pre-wrap;font-size:14px;line-height:1.7;max-width:1000px;color:#c1c3be;margin-top:28px}
-/* Eleven independent allocation chains; keep the existing thin horizontal arrows. */
-.allocation{grid-template-rows:48px repeat(11,minmax(62px,auto))}
-.mirofull .allocation{min-height:0;grid-template-rows:36px repeat(2,minmax(0,1fr)) minmax(0,1.6fr) repeat(8,minmax(0,1fr));row-gap:5px}
-.mirofull .allocation-node{padding:4px 7px;min-height:0}
-.mirofull .allocation-node b{font-size:clamp(10px,.78vw,14px);line-height:1.12}
-.mirofull .allocation-node small{font-size:clamp(9px,.63vw,11.5px);margin-top:2px;line-height:1.15}
-.mirofull .allocation-sale{font-size:clamp(9px,.6vw,11px);margin-top:3px;padding-top:3px;line-height:1.1}
-@media(max-width:1100px){.mirofull .allocation{height:auto;grid-template-rows:36px repeat(11,minmax(60px,auto))}}
-
-/* Four-column allocation; preserve readable text and scroll inside the board. */
-.allocation.allocation-v2,.mirofull .allocation.allocation-v2{grid-template-columns:minmax(160px,.7fr) minmax(230px,1.1fr) minmax(240px,1.1fr) minmax(240px,1.1fr);grid-template-rows:42px minmax(108px,auto) repeat(2,minmax(104px,auto)) minmax(96px,auto) repeat(3,minmax(84px,auto)) minmax(148px,auto) minmax(101px,auto) minmax(148px,auto) repeat(2,minmax(92px,auto));height:auto;min-height:0;min-width:1040px;column-gap:34px;row-gap:9px}
-.allocation-v2 .allocation-head{font-size:11px;letter-spacing:.04em;line-height:1.3}
-.allocation-v2 .allocation-node,.mirofull .allocation-v2 .allocation-node{padding:9px 12px;align-items:flex-start;text-align:left;justify-content:center;min-height:0}
-.allocation-v2 .allocation-node b,.mirofull .allocation-v2 .allocation-node b{font-size:15px;line-height:1.25}
-.allocation-v2 .allocation-node small,.mirofull .allocation-v2 .allocation-node small{font-size:12px;line-height:1.3;margin-top:4px}
-.allocation-v2 .allocation-node .allocation-action{color:#d2bf99}
-.allocation-v2 .allocation-car{display:block;width:100%;margin-top:7px;padding-top:6px;border-top:1px solid #ffffff15;font-size:12px;color:#dedfda;line-height:1.3}
-.allocation-v2 .allocation-car>span{display:block}.allocation-v2 .allocation-car strong{font-weight:600;white-space:nowrap}
-.allocation-v2 .allocation-car em{display:block;font-style:normal;font-size:12px;margin-top:3px;color:#a9b4b0;font-variant-numeric:tabular-nums}
-.allocation-v2 .allocation-empty{font-size:12px;line-height:1.35;color:#969d98;margin-top:6px}
-.allocation-v2 .allocation-sale,.mirofull .allocation-v2 .allocation-sale{font-size:12px;line-height:1.3;margin-top:6px;padding-top:6px}
-.allocation-v2 .half-top{align-self:start;height:calc(50% - 5px)}
-.allocation-v2 .half-bottom{align-self:end;height:calc(50% - 5px)}
-.allocation-v2 .allocation-link{stroke-width:1.25;opacity:.9}
-.allocation-v2 .allocation-line-halo{stroke:#080909;stroke-width:5}
-.mirofull .allocation-wrap{overflow:auto;flex:1;min-height:0}
-@media(min-width:1650px){.allocation-v2 .allocation-car>span{display:inline}.allocation-v2 .allocation-car em{display:inline;margin-left:8px}.allocation.allocation-v2,.mirofull .allocation.allocation-v2{grid-template-rows:38px minmax(83px,auto) repeat(2,minmax(78px,auto)) minmax(76px,auto) repeat(3,minmax(72px,auto)) minmax(128px,auto) minmax(84px,auto) minmax(128px,auto) repeat(2,minmax(74px,auto));row-gap:7px}}
+@media (max-aspect-ratio:11/10), (max-height:520px){
+  .compare-main{grid-template-columns:minmax(0,1fr)}
+  .compare-specs{border-left:0;padding-left:0}
+  .compare-photo img{height:clamp(115px,30vw,260px);flex:none}
+  #compare-table-host{flex:none;max-height:62svh}
+}
+@media (max-aspect-ratio:11/10){.compare-app{height:auto;overflow:visible}}
+@media (max-height:520px) and (aspect-ratio > 11/10){
+  .compare-app{overflow:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#a08345 #171919}
+  .compare-main{flex:none}
+}
+@media (max-width:600px) and (max-aspect-ratio:11/10){
+  .compare-selectors{grid-template-columns:minmax(0,1fr)}
+  #compare-swap{justify-self:center}
+  .compare-price,.compare-tabs,.compare-legend{flex-wrap:wrap}
+}
 
 /* Full-screen vehicle dimensions: photos on the slide remain large. */
 #sheet:has(.dimension-lab) .sheet-in{inset:18px;padding:24px 30px;max-width:none;width:auto;height:auto}
@@ -1695,7 +1709,6 @@ a{text-decoration:none}
   .fleet-cost-strip div+div {border-left:0;padding-left:0}
   .allocation-card-cost {grid-template-columns:1fr 1fr}
   .allocation-card-cost>strong {grid-column:span 2}
-  .mirofull__bar {flex-wrap:wrap}
 }
 
 </style>
@@ -1788,7 +1801,6 @@ a{text-decoration:none}
   <div class="mirofull" id="mirofull" aria-hidden="true">
     <div class="mirofull__bar">
       <p class="mirofull__t">План распределения автомобилей</p>
-      <span class="lab" id="mirofullSummary"></span>
       <button class="bigbtn allocation-summary-btn" type="button" data-allocation-summary>Итоговая сводка →</button>
       <button class="mirofull__x" id="mirofullX" type="button" aria-label="Закрыть схему">✕</button>
     </div>
@@ -2725,11 +2737,6 @@ var moneyFormat = new Intl.NumberFormat('ru-RU', {minimumFractionDigits:2, maxim
 var chartFormat = new Intl.NumberFormat('ru-RU', {maximumFractionDigits:1});
 var allocationCollator = new Intl.Collator('ru', {sensitivity:'base', numeric:true});
 
-function allocationTotalsLine() {
-  return allocationCounts.buy + ' покупаем · ' + allocationCounts.stock + ' Cerato со склада · ' +
-    allocationCounts.sale + ' машин на реализацию';
-}
-
 function cash(cents) {
   return cents == null ? '—' : moneyFormat.format(cents / 100);
 }
@@ -3108,23 +3115,83 @@ document.addEventListener('click', function(event) {
   if (event.target.closest('[data-allocation-summary]')) openAllocationSummary();
 });
 
-function schemeMarkup(id,extra){
-  var headings=['Покупаем / выдаём','Сотрудник · закреплённые машины','Кому передаём · закреплённые машины','Дальнейшая передача / реализация'];
-  return '<div class="allocation-wrap"><div class="allocation allocation-v2 '+(extra||'')+'" id="'+id+'"><svg class="allocation-links" aria-hidden="true"></svg>'+headings.map(function(t,i){return '<div class="allocation-head" style="grid-column:'+(i+1)+';grid-row:1"><em>0'+(i+1)+'</em>'+esc(t)+'</div>';}).join('')+NODES.filter(function(nd){return nd.col>0;}).map(function(nd){
-    return '<button class="mnode allocation-node t-'+nd.tone+(nd.half?' half-'+nd.half:'')+'" type="button" data-nid="'+nd.id+'" data-node="'+nd.id+'" style="grid-column:'+nd.col+';grid-row:'+(nd.row+1)+' / span '+nd.span+'"><b>'+esc(nd.t)+'</b>'+(nd.s?'<small class="allocation-action">'+esc(nd.s)+'</small>':'')+nd.cars.map(function(c){return '<span class="allocation-car"><span>'+esc(c.n)+' · <strong>'+esc(c.p)+'</strong></span><em>'+(c.y?c.y+' г.':'Год не указан')+' · '+(c.km==null?'Пробег не указан':n(c.km)+' км')+'</em></span>';}).join('')+(nd.empty?'<span class="allocation-empty">'+esc(nd.empty)+'</span>':'')+(nd.sale?'<span class="allocation-sale">↓ '+esc(nd.sale)+'</span>':'')+'</button>';
-  }).join('')+'</div></div><div class="allocation-foot"><button type="button" data-nid="belo">Белобородов · Lexus LX 570 остаётся</button><span>Range Rover остаётся у гендиректора</span><span class="allocation-foot-sale">На реализацию: ' + allocationCounts.sale + ' машин · ' + allocationCounts.stock + ' Cerato выдаём со склада</span></div>';
+var havalPurchase = nodeById('buy-h9');
+var schemeNodes = NODES.filter(function (node) {
+  return node.row >= havalPurchase.row && node.row < havalPurchase.row + havalPurchase.span;
+});
+var schemeIds = new Set(schemeNodes.map(function (node) { return node.id; }));
+var schemeLinks = LINKS.filter(function (link) {
+  return schemeIds.has(link[0]) && schemeIds.has(link[1]);
+});
+
+function schemeMarkup(id) {
+  var headings = ['Закупаем', 'Получатель HAVAL H9', 'Дальнейшая передача', 'Передача / реализация'];
+  return '<div class="allocation-wrap" role="region" aria-label="Схема распределения" tabindex="0">' +
+    '<div class="allocation" id="' + id + '"><svg class="allocation-links" aria-hidden="true"></svg>' +
+    headings.map(function (heading) {
+      return '<div class="allocation-head">' + esc(heading) + '</div>';
+    }).join('') +
+    schemeNodes.map(function (node) {
+      return '<button class="mnode allocation-node t-' + node.tone + '" type="button" data-nid="' + node.id +
+        '" data-node="' + node.id + '" data-stage="' + node.col + '" style="--col:' + node.col +
+        ';--row:' + (node.row - havalPurchase.row + 2) + '"><b>' + esc(node.t) + '</b>' +
+        (node.s && node.col !== 2 ? '<small>' + esc(node.s) + '</small>' : '') +
+        node.cars.map(function (car) {
+          return '<span class="allocation-car">' + esc(car.n) + ' · <strong>' + esc(car.p) + '</strong></span>';
+        }).join('') +
+        (node.empty ? '<span class="allocation-empty">' + esc(node.empty) + '</span>' : '') +
+        (node.sale ? '<span class="allocation-sale">↓ ' + esc(node.sale) + '</span>' : '') +
+        '</button>';
+    }).join('') + '</div></div>' +
+    '<div class="allocation-foot"><button type="button" data-nid="belo">Белобородов · Lexus LX 570 остаётся</button>' +
+    '<span>Range Rover остаётся у гендиректора</span></div>';
 }
-function drawAllocation(box){
-  if(!box)return;var svg=box.querySelector('.allocation-links'),width=box.offsetWidth,height=box.offsetHeight;if(!svg||!width||!height)return;
-  svg.setAttribute('viewBox','0 0 '+width+' '+height);
-  svg.innerHTML=LINKS.map(function(link){
-    var a=box.querySelector('[data-node="'+link[0]+'"]'),b=box.querySelector('[data-node="'+link[1]+'"]');if(!a||!b)return '';
-    var na=NODES.filter(function(x){return x.id===link[0];})[0],nb=NODES.filter(function(x){return x.id===link[1];})[0];
-    var x=a.offsetLeft+a.offsetWidth+3,end=b.offsetLeft-5,y=b.offsetTop+b.offsetHeight/2,fromY=na.span>1||na.row===nb.row?y:a.offsetTop+a.offsetHeight/2,d,arrow;
-    if(na.col===nb.col){var cx=b.offsetLeft+b.offsetWidth*.5,sy=a.offsetTop+a.offsetHeight+3,ey=b.offsetTop-5;d='M'+cx+' '+sy+'V'+ey;arrow='M'+(cx-4)+' '+(ey-6)+'L'+cx+' '+ey+'L'+(cx+4)+' '+(ey-6);}
-    else {var mid=x+(end-x)*.58;d='M'+x+' '+fromY+(Math.abs(fromY-y)<1?'H'+end:'H'+mid+'V'+y+'H'+end);arrow='M'+(end-6)+' '+(y-4)+'L'+end+' '+y+'L'+(end-6)+' '+(y+4);}
-    return '<g class="allocation-link t-'+na.tone+'" data-route="'+link.join('>')+'"><path class="allocation-line-halo" d="'+d+'"/><path d="'+d+'"/><path d="'+arrow+'"/></g>';
-  }).join('');
+
+function drawAllocation(board) {
+  if (!board || !board.clientWidth || !board.clientHeight) return;
+  var svg = $('.allocation-links', board);
+  var stacked = getComputedStyle(board).getPropertyValue('--allocation-stacked').trim() === '1';
+  svg.setAttribute('viewBox', '0 0 ' + board.clientWidth + ' ' + board.clientHeight);
+
+  function centerY(node) { return node.offsetTop + node.offsetHeight / 2; }
+  function sharedY(from, to) {
+    var top = Math.max(from.offsetTop, to.offsetTop);
+    var bottom = Math.min(from.offsetTop + from.offsetHeight, to.offsetTop + to.offsetHeight);
+    return (top + bottom) / 2;
+  }
+
+  var source = $('[data-node="' + havalPurchase.id + '"]', board);
+  var recipients = $$('[data-stage="2"]', board);
+  var firstRecipient = recipients[0];
+  var sourceEdge = stacked ? source.offsetLeft - 3 : source.offsetLeft + source.offsetWidth + 3;
+  var trunk = stacked ? sourceEdge - 11 : (sourceEdge + firstRecipient.offsetLeft - 4) / 2;
+  var sourceY = stacked ? centerY(source) : sharedY(source, firstRecipient);
+  svg.innerHTML = '<path class="allocation-link t-c1" d="M' + sourceEdge + ' ' + sourceY +
+    'H' + trunk + 'V' + centerY(recipients[recipients.length - 1]) + '"/>' +
+    schemeLinks.map(function (link) {
+      var from = $('[data-node="' + link[0] + '"]', board);
+      var to = $('[data-node="' + link[1] + '"]', board);
+      var fromPurchase = link[0] === havalPurchase.id;
+      var x, y, route, arrow;
+      if (stacked && !fromPurchase) {
+        x = to.offsetLeft + 15;
+        y = to.offsetTop - 4;
+        route = 'M' + x + ' ' + (from.offsetTop + from.offsetHeight + 3) + 'V' + y;
+        arrow = 'M' + (x - 3) + ' ' + (y - 4) + 'L' + x + ' ' + y + 'L' + (x + 3) + ' ' + (y - 4);
+      } else {
+        x = to.offsetLeft - 4;
+        if (fromPurchase) {
+          y = !stacked && to === firstRecipient ? sourceY : centerY(to);
+          route = 'M' + trunk + ' ' + y + 'H' + x;
+        } else {
+          y = sharedY(from, to);
+          route = 'M' + (from.offsetLeft + from.offsetWidth + 3) + ' ' + y + 'H' + x;
+        }
+        arrow = 'M' + (x - 4) + ' ' + (y - 3) + 'L' + x + ' ' + y + 'L' + (x - 4) + ' ' + (y + 3);
+      }
+      return '<g class="allocation-link t-' + nodeById(link[0]).tone + '" data-route="' +
+        link.join('>') + '"><path d="' + route + '"/><path d="' + arrow + '"/></g>';
+    }).join('');
 }
 
 function nodeSheet(id) {
@@ -3151,16 +3218,13 @@ function bindNodes(root) {
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawAllocation(box); });
   });
 }
-/* Полноэкранный режим: высоты хватает, прокрутка не нужна */
 var fullOn = false, fullTimer = 0;
-/* Полный экран: схема подгоняется по высоте, прокрутки быть не должно */
 function drawFull() { drawAllocation($('#miroBig')); }
 function openScheme() {
   var host = $('#mirofullIn');
-  $('#mirofullSummary').textContent = allocationTotalsLine();
   var old = $('#miroBig');
   if (old && old._allocationObserver) old._allocationObserver.disconnect();
-  host.innerHTML = schemeMarkup('miroBig', 'miro--big');
+  host.innerHTML = schemeMarkup('miroBig');
   bindNodes(host);
   var wrap = $('#mirofull');
   wrap.classList.add('is-on');
@@ -3187,13 +3251,12 @@ addEventListener('resize', function () {
 
 var S6 = {
   name: 'Распределение',
-  title: 'План распределения<br>автомобилей',
-  note: 'Каждая строка — отдельная цепочка передачи. У сотрудников указаны нынешние машины. Нажмите на карточку для подробностей.',
+  title: 'План распределения автомобилей',
+  note: 'Стрелки показывают, кому передают машины. Нажмите на карточку, чтобы посмотреть год выпуска, пробег и подробности.',
   body: function () {
     return '<div class="viewbar">' +
-        '<span class="lab">' + allocationTotalsLine() + '</span>' +
         '<div class="allocation-actions"><button class="bigbtn" type="button" data-allocation-summary>Итоговая сводка →</button><button class="bigbtn" type="button" id="miroReg">Весь реестр →</button>' +
-        '<button class="bigbtn" type="button" id="miroOpen">Раскрыть схему на весь экран →</button></div>' +
+        '<button class="bigbtn" type="button" id="miroOpen">На весь экран →</button></div>' +
       '</div>' + schemeMarkup('miro');
   },
   mount: function (r) {
@@ -3912,9 +3975,8 @@ function fit(i) {
   var f = $('.fit', host);
   if (!f) return;
   f.style.transform = ''; f.style.width = '';
-  /* Сравнение имеет собственную ограниченную область и прокрутку таблицы.
-     Строки за её границей не должны уменьшать весь экран. */
-  if (f.querySelector('.compare-app')) return;
+  /* Сравнение и схема сами ограничивают прокручиваемую область. */
+  if (f.querySelector('.compare-app, .allocation-wrap')) return;
   if (K.portrait()) return;
   var avail = host.clientHeight, need = needHeight(f);
   if (need > avail + 1 && avail > 0) {
